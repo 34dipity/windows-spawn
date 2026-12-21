@@ -7,6 +7,7 @@ Support is best effort; no response or fix time is promised.
 - Include the crate version or commit, Windows version, architecture, Rust version, and a minimal reproduction.
 
 Do not post secrets, private process data, or vulnerability details in a public issue.
-Report security issues through [private vulnerability reporting](https://github.com/P4suta/windows-spawn/security/advisories/new).
+For general questions, private inquiries, or questions about more than one project, email [hi@yasunobu.dev](mailto:hi@yasunobu.dev).
+Follow the [security policy](SECURITY.md) to report a vulnerability.
 
 No commercial support is offered.

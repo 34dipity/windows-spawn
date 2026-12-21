@@ -7,8 +7,9 @@ Older minor releases are not guaranteed fixes.
 
 ## Reporting a vulnerability
 
-Use [private vulnerability reporting](https://github.com/P4suta/windows-spawn/security/advisories/new).
-Do not open a public issue.
+To report a vulnerability, email [security@yasunobu.dev](mailto:security@yasunobu.dev).
+You can also use [GitHub's private reporting form](https://github.com/P4suta/windows-spawn/security/advisories/new).
+Keep vulnerability details out of public issues.
 
 Include:
 
