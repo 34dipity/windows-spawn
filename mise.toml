@@ -7,3 +7,18 @@ cargo-deny = "0.22.3"
 python = "3.15.3"
 uv = "0.14.0"
 jq = "1.8.2"
+
+[tasks.check]
+description = "Run the ordinary checks, with the native smoke check on Windows"
+run = [
+  "just fmt",
+  "just clippy",
+  "just gates",
+  "just test",
+  "just linux-empty",
+  "just supply-chain",
+  "uv run --no-project --with 'reuse[charset-normalizer]==6.2.0' just reuse",
+  "just typos",
+  "actionlint",
+]
+run_windows = 'uv run --no-project --with "reuse[charset-normalizer]==6.2.0" just check'

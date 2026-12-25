@@ -24,6 +24,7 @@ mise x -- uv run --no-project --with 'reuse[charset-normalizer]==6.2.0' just che
 ```
 
 `just check` runs the repository checks available on the host and includes the native smoke check on Windows.
+It needs Windows or Linux, so run `mise run check` on macOS, which runs each step of the Linux job.
 `just windows-smoke` runs the Windows job's checks for a focused native investigation.
 `just ci` remains a broader local suite for deliberate verification.
 Use `mise x -- just COMMAND` for other project recipes.
