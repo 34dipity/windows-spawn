@@ -8,7 +8,7 @@ Older minor releases are not guaranteed fixes.
 ## Reporting a vulnerability
 
 To report a vulnerability, email [security@yasunobu.dev](mailto:security@yasunobu.dev).
-You can also use [GitHub's private reporting form](https://github.com/P4suta/windows-spawn/security/advisories/new).
+You can also use [GitHub's private reporting form](https://github.com/34dipity/windows-spawn/security/advisories/new).
 Keep vulnerability details out of public issues.
 
 Include:

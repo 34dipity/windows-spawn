@@ -61,8 +61,22 @@ A failure after publishing can leave a draft release; remove it before re-runnin
 Download the release assets, check `SHA256SUMS`, and verify provenance:
 
 ```powershell
-gh attestation verify .\windows-spawn-0.1.0.crate --repo P4suta/windows-spawn
+gh attestation verify .\windows-spawn-0.2.0.crate --repo 34dipity/windows-spawn
 ```
+
+The attestations of version 0.1.0 carry the former login of the GitHub account and the ID of this repository.
+Download them from this repository, and verify `FILE` with the recorded name:
+
+```powershell
+gh attestation download FILE --repo 34dipity/windows-spawn
+gh attestation verify FILE --bundle BUNDLE --repo P4suta/windows-spawn --format json --jq '.[].verificationResult.signature.certificate.sourceRepositoryIdentifier'
+```
+
+`FILE` is the crate archive, `SHA256SUMS`, or one of the two SBOM files.
+`BUNDLE` is the file that the first command writes.
+The second command takes the attestation from `BUNDLE` and compares `--repo` only with the recorded name.
+Accept `FILE` only when each printed line is `1320016549`.
+For the attested SBOM of the crate archive, add `--predicate-type https://cyclonedx.org/bom` to the second command.
 
 VEX is added only for a concrete vulnerability status.
 GitHub Artifact Attestations provide the signing identity; no GPG or Cosign signatures are produced.

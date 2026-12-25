@@ -28,7 +28,7 @@ concurrency:
 jobs:
   resolve:
     name: Validate the tag and resolve the release revision
-    if: github.repository == 'P4suta/windows-spawn'
+    if: github.repository_id == '1320016549'
     runs-on: windows-latest
     timeout-minutes: 15
     permissions:

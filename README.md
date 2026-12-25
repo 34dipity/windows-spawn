@@ -28,9 +28,9 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 
 ## Contact
 
-Report bugs and request features in [GitHub Issues](https://github.com/P4suta/windows-spawn/issues).
+Report bugs and request features in [GitHub Issues](https://github.com/34dipity/windows-spawn/issues).
 For general questions, private inquiries, or questions about more than one project, email [hi@yasunobu.dev](mailto:hi@yasunobu.dev).
-Follow the [security policy](https://github.com/P4suta/windows-spawn/blob/main/SECURITY.md) to report a vulnerability.
+Follow the [security policy](https://github.com/34dipity/windows-spawn/blob/main/SECURITY.md) to report a vulnerability.
 
 ## License
 
