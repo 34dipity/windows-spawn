@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: MIT OR Apache-2.0
 
 workplace = "8f95af89faf8535b63a6"
-repository = "P4suta/windows-spawn"
+repository = "34dipity/windows-spawn"
 repository_id = 1320016549
 owner_id = 42543015
 environment = "release"
