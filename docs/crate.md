@@ -233,7 +233,7 @@ Handle handoff is an application protocol:
 
 Windows keeps a process-wide reverse race: an unrelated broad-inheritance spawn can receive a short-lived inheritable duplicate.
 Avoid concurrent broad inheritance when transferred handles are sensitive.
-The crate uses no helper process, which would change parent identity and failure semantics; see [ADR 0005](https://github.com/P4suta/windows-spawn/blob/main/docs/adr/0005-handle-transfer-and-reverse-race.md).
+The crate uses no helper process, which would change parent identity and failure semantics; see [ADR 0005](https://github.com/34dipity/windows-spawn/blob/main/docs/adr/0005-handle-transfer-and-reverse-race.md).
 
 [`SpawnOptions`] borrows one spawn's capabilities: Jobs, an alternate parent, a pseudoconsole.
 Jobs are attached during creation, before the child runs any code; a [`SuspendedChild`] is already in every requested Job.
@@ -265,7 +265,7 @@ With a pseudoconsole, creation sets `STARTF_USESTDHANDLES` with all three standa
 
 Some launchers accept only a command line, such as WMI `Win32_Process.Create`.
 [`Command::to_command_line`] renders one whose first token is the absolute path of the executable a spawn would run.
-The crate does not drive brokers; see [ADR 0009](https://github.com/P4suta/windows-spawn/blob/main/docs/adr/0009-launch-brokers-stay-outside-the-transaction.md).
+The crate does not drive brokers; see [ADR 0009](https://github.com/34dipity/windows-spawn/blob/main/docs/adr/0009-launch-brokers-stay-outside-the-transaction.md).
 
 # Transaction and security boundary
 
@@ -282,12 +282,12 @@ Tokens, ACLs, `AppContainer`, LPAC, capability SIDs, and async supervision are o
 Kani proves the command-line encoder, the environment block, the creation flags, the standard I/O plan, the attribute-list size, and the mitigation layout.
 Lean and Verus prove, for arguments of every length, that the C runtime parsers read back every command line the crate writes.
 Models in `TLA+`, Quint, and Alloy check output draining, the child lifecycle, and the handle transfer, and Windows tests replay the models' traces through the crate.
-See [the verification layers](https://github.com/P4suta/windows-spawn/blob/main/proofs/README.md).
+See [the verification layers](https://github.com/34dipity/windows-spawn/blob/main/proofs/README.md).
 
 # Further reading
 
-- [Migrating from 0.1](https://github.com/P4suta/windows-spawn/blob/main/docs/migration-0.2.md)
-- [Examples](https://github.com/P4suta/windows-spawn/tree/main/examples)
-- [Architecture decisions](https://github.com/P4suta/windows-spawn/tree/main/docs/adr)
-- [Verification layers](https://github.com/P4suta/windows-spawn/blob/main/proofs/README.md)
-- [Security policy](https://github.com/P4suta/windows-spawn/security/policy)
+- [Migrating from 0.1](https://github.com/34dipity/windows-spawn/blob/main/docs/migration-0.2.md)
+- [Examples](https://github.com/34dipity/windows-spawn/tree/main/examples)
+- [Architecture decisions](https://github.com/34dipity/windows-spawn/tree/main/docs/adr)
+- [Verification layers](https://github.com/34dipity/windows-spawn/blob/main/proofs/README.md)
+- [Security policy](https://github.com/34dipity/windows-spawn/security/policy)

@@ -5,7 +5,7 @@ Changes must preserve the crate's ownership and cleanup contracts.
 ## Before a change
 
 Open an issue with the bug, feature, or question form when the expected behavior needs discussion.
-Report vulnerabilities through [private vulnerability reporting](https://github.com/P4suta/windows-spawn/security/advisories/new), not an issue.
+Report vulnerabilities through [private vulnerability reporting](https://github.com/34dipity/windows-spawn/security/advisories/new), not an issue.
 
 Keep pull requests focused.
 A change to ownership, handle inheritance, Job lifetime, ConPTY, mitigation, quoting, or suspended processes states the invariant it preserves.
