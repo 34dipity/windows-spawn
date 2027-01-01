@@ -7,6 +7,7 @@ use std::process::Command;
 
 use serde_json::Value;
 
+use super::tools::{unpack, APALACHE_DIST, DIRECTORY};
 use super::{fresh_directory, observe, succeeded};
 use crate::tasks::{fail, Result};
 
@@ -59,6 +60,7 @@ fn quint_on_model(root: &Path, workspace: &Path, command: &str, arguments: &[&st
     let mut quint = Command::new("npx");
     quint
         .current_dir(workspace)
+        .env("QUINT_HOME", root.join(DIRECTORY))
         .args(["--no-install", "quint", command])
         .arg(root.join(MODEL))
         .args(arguments);
@@ -68,6 +70,7 @@ fn quint_on_model(root: &Path, workspace: &Path, command: &str, arguments: &[&st
 /// Checks the lifecycle model and requires the repository's traces to be the ones it generates.
 pub(crate) fn quint(root: &Path) -> Result<()> {
     let workspace = workspace(root)?;
+    unpack(root, APALACHE_DIST)?;
     succeeded(
         "quint typecheck",
         &observe(&mut quint_on_model(root, &workspace, "typecheck", &[]))?,
@@ -284,6 +287,17 @@ mod tests {
     use serde_json::json;
 
     use super::*;
+
+    #[test]
+    fn quint_looks_for_apalache_among_the_pinned_tools() {
+        let root = Path::new("root");
+        let quint = quint_on_model(root, Path::new("workspace"), "verify", &[]);
+        let home = quint
+            .get_envs()
+            .find(|(name, _)| *name == "QUINT_HOME")
+            .and_then(|(_, value)| value.map(Path::new));
+        assert_eq!(home, Some(root.join("target/proofs/tools").as_path()));
+    }
 
     #[test]
     fn traces_become_replay_rows() {
