@@ -300,6 +300,18 @@ mod tests {
     }
 
     #[test]
+    fn the_replay_expects_every_row_of_the_table() {
+        let table = include_str!("../../../proofs/quint/traces/lifecycle.tsv");
+        let replay = include_str!("../../../tests/lifecycle/mod.rs");
+        let expected = replay
+            .lines()
+            .find_map(|line| line.strip_prefix("const ROWS: usize = "))
+            .and_then(|rows| rows.strip_suffix(';'))
+            .and_then(|rows| rows.parse().ok());
+        assert_eq!(expected, Some(table.lines().count()));
+    }
+
+    #[test]
     fn traces_become_replay_rows() {
         let trace = json!({"states": [
             {"mbt::actionTaken": "init",
