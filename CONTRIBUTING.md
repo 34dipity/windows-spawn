@@ -36,7 +36,7 @@ gitleaks dir . --redact --no-banner
 `just release-candidate` checks packaging and reproducibility without publishing.
 
 A change to a verified decision updates its proof, model, or vectors in the same change, as [proofs/README.md](proofs/README.md) and ADR 0014 describe.
-With Kani, `elan`, Java, Node.js, and `swipl` installed, run the layers on any platform:
+With `curl`, `unzip`, Kani, `elan`, Java, Node.js, and `swipl` installed, run the layers on any platform:
 
 ```sh
 just proofs
