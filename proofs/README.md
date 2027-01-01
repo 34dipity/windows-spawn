@@ -90,5 +90,6 @@ The proofs hold for the code and its models, and these Windows checks tie them t
 ## Running the layers
 
 The gates download `TLC`, Alloy, Apalache, and Verus into `target/proofs/tools`, and check each one's SHA-256.
+The downloads need `curl` and `unzip`.
 The layers also need Kani, Lean through `elan`, Java, Node.js with npm, and `swipl`.
 The tests that read the vectors and traces compile with `--cfg windows_spawn_vectors`, which `cargo xtask test` passes, because the vectors stay outside the package.
