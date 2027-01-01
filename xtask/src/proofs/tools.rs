@@ -9,6 +9,9 @@ use sha2::{Digest, Sha256};
 use super::{observe, succeeded};
 use crate::tasks::{fail, Result};
 
+/// Where the gates keep these verifiers, under the project.
+pub(crate) const DIRECTORY: &str = "target/proofs/tools";
+
 /// A release asset a gate runs, pinned by its digest.
 #[derive(Clone, Copy, Debug)]
 pub(crate) struct Tool {
@@ -29,6 +32,13 @@ pub(crate) const ALLOY: Tool = Tool {
     file: "org.alloytools.alloy.dist-6.2.0.jar",
     url: "https://github.com/AlloyTools/org.alloytools.alloy/releases/download/v6.2.0/org.alloytools.alloy.dist.jar",
     sha256: "6b8c1cb5bc93bedfc7c61435c4e1ab6e688a242dc702a394628d9a9801edb78d",
+};
+
+/// Apalache, in an archive that unpacks into the directory where Quint looks for this release.
+pub(crate) const APALACHE_DIST: Tool = Tool {
+    file: "apalache-dist-0.62.4.zip",
+    url: "https://github.com/apalache-mc/apalache/releases/download/v0.62.4/apalache.zip",
+    sha256: "c8e229ff5d5664fcbd217757c11bdc6efec1ecbd0e0db6f174250ed360f8fb91",
 };
 
 /// The Verus release for each host it supports, as (OS, architecture, archive).
@@ -95,7 +105,7 @@ pub(crate) fn unpack(root: &Path, archive: Tool) -> Result<PathBuf> {
 
 /// Returns the path of `tool` under `target/proofs/tools`, downloading it first when it is missing or altered.
 pub(crate) fn fetch(root: &Path, tool: Tool) -> Result<PathBuf> {
-    let directory = root.join("target/proofs/tools");
+    let directory = root.join(DIRECTORY);
     fs::create_dir_all(&directory)?;
     let path = directory.join(tool.file);
     if path.is_file() && digest(&path)? == tool.sha256 {

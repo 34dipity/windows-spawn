@@ -24,7 +24,7 @@ const TRACES: &str = include_str!(concat!(
     "/proofs/quint/traces/lifecycle.tsv"
 ));
 /// The rows `cargo xtask proof-traces` writes.
-const ROWS: usize = 435;
+const ROWS: usize = 426;
 /// The exit code another process gives the probe, as the model's `EXTERNAL`.
 const EXTERNAL: u32 = 9;
 

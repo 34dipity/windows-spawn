@@ -10,7 +10,7 @@ Each layer runs a pinned tool, accepts only the complete expected result, and ru
 | `lean` | Lean 4.35.0 | Both C runtime parsers read back every command line the encoder writes, for arguments of every length | Vectors from the proved model, which the Rust tests and the Windows parsers check |
 | `verus` | Verus 0.2026.10.04 | The encoder writes what the Lean model writes, for every argument | A copy that must equal the crate's functions token for token |
 | `tla` | `TLC` 1.7.4 | `Child::wait_with_output` returns with every byte, and each of two plausible mistakes deadlocks or never returns | A model of the protocol |
-| `quint` | Quint 0.33.0 with Apalache 0.62.4 | The child lifecycle keeps its invariant after any number of steps | Seeded traces that `tests/lifecycle` replays through the crate on Windows |
+| `quint` | Quint 0.35.0 with Apalache 0.62.4 | The child lifecycle keeps its invariant after any number of steps | Seeded traces that `tests/lifecycle` replays through the crate on Windows |
 | `alloy` | Alloy 6.2.0 | The handle transfer gives the child exactly the requested objects and leaves no duplicate behind, and the design needs each of its decisions | A model of `HandleTransfer` |
 | `prolog` | `swipl` | The program search of Rust's standard library, stated as relations apart from the code | Vectors that a Windows unit test runs through the crate's search |
 
@@ -89,6 +89,7 @@ The proofs hold for the code and its models, and these Windows checks tie them t
 
 ## Running the layers
 
-The gates download `TLC`, Alloy, and Verus into `target/proofs/tools`, and check each one's SHA-256.
+The gates download `TLC`, Alloy, Apalache, and Verus into `target/proofs/tools`, and check each one's SHA-256.
+The downloads need `curl` and `unzip`.
 The layers also need Kani, Lean through `elan`, Java, Node.js with npm, and `swipl`.
 The tests that read the vectors and traces compile with `--cfg windows_spawn_vectors`, which `cargo xtask test` passes, because the vectors stay outside the package.

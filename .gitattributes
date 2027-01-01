@@ -1,1 +1,2 @@
 public-api/*.txt text eol=lf
+proofs/quint/traces/*.tsv linguist-generated
